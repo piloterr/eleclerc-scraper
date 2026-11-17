@@ -9,15 +9,15 @@
 The **Piloterr E.Leclerc Scraper API** lets you extract public data from E.Leclerc as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
 - **E.Leclerc Product API** — Read one E.Leclerc product by EAN or product URL.
-- **E.Leclerc Search API** — Search for products on E.Leclerc by keyword with optional store-specific filtering and pagination.
+- **E.Leclerc Search API** — Search E.Leclerc products by keyword, with pagination.
 - **E.Leclerc Suggest API** — Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 1 | Read one E.Leclerc product by EAN or product URL. Pass store_id to get that store's price and stock. Another store returns a different price and stock. |
-| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 1 | Search for products on E.Leclerc by keyword with optional store-specific filtering and pagination. |
+| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 1 | Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404. |
+| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 1 | Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint. |
 | [E.Leclerc Suggest API](#eleclerc-suggest-api) | `/v2/eleclerc/suggest` | 1 | Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. |
 
 ## Table of contents
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## E.Leclerc Product API
 
-Read one E.Leclerc product by EAN or product URL. Pass store_id to get that store's price and stock. Another store returns a different price and stock.
+Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404.
 
 `GET | POST https://api.piloterr.com/v2/eleclerc/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -59,7 +59,7 @@ Read one E.Leclerc product by EAN or product URL. Pass store_id to get that stor
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | ✅ | E.Leclerc product EAN or product page URL. |
-| `store_id` | string | — | E.Leclerc store sign code. This selects that store's price and stock. |
+| `store_id` | string | — | E.Leclerc store sign code. This selects that store's drive and click-and-collect price and stock, not the shelf price. |
 
 ### Python example
 
@@ -207,7 +207,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## E.Leclerc Search API
 
-Search for products on E.Leclerc by keyword with optional store-specific filtering and pagination.
+Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint.
 
 `GET | POST https://api.piloterr.com/v2/eleclerc/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -216,7 +216,7 @@ Search for products on E.Leclerc by keyword with optional store-specific filteri
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | ✅ | Search keyword or phrase to query on E.Leclerc. |
-| `store_id` | string | — | ID of a specific E.Leclerc store to search in. |
+| `store_id` | string | — | E.Leclerc store sign code. It biases search toward that store. |
 | `page` | number | — | Page number for paginated results. |
 
 ### Python example
@@ -533,12 +533,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
 - [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
 - [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
-- [Allegro Scraper API](https://github.com/piloterr/allegro-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
