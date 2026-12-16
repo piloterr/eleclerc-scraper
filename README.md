@@ -16,9 +16,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 1 | Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404. |
-| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 1 | Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint. |
-| [E.Leclerc Suggest API](#eleclerc-suggest-api) | `/v2/eleclerc/suggest` | 1 | Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. |
+| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 100 | Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404. |
+| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 100 | Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint. |
+| [E.Leclerc Suggest API](#eleclerc-suggest-api) | `/v2/eleclerc/suggest` | 100 | Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404.
 
-`GET | POST https://api.piloterr.com/v2/eleclerc/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/eleclerc/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -209,7 +209,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint.
 
-`GET | POST https://api.piloterr.com/v2/eleclerc/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/eleclerc/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -355,7 +355,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN.
 
-`GET | POST https://api.piloterr.com/v2/eleclerc/suggest` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/eleclerc/suggest` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -501,7 +501,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/eleclerc/product` **1**, `/v2/eleclerc/search` **1**, `/v2/eleclerc/suggest` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/eleclerc/product` **100**, `/v2/eleclerc/search` **100**, `/v2/eleclerc/suggest` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the E.Leclerc API return?
 
