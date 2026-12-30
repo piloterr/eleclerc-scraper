@@ -14,7 +14,7 @@ public class SuggestExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("pomme");
+        String query = "query=" + enc("nutella");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/eleclerc/suggest?" + query))

@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="E.Leclerc Scraper API by Piloterr – scrape E.Leclerc data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eleclerc-scraper"><img src="images/banner.png" alt="E.Leclerc Scraper API by Piloterr – scrape E.Leclerc data as JSON" width="100%"></a>
 </p>
 
 # E.Leclerc Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr E.Leclerc Scraper API** lets you extract public data from E.Leclerc as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **E.Leclerc Product API** — Read one E.Leclerc product by EAN or product URL.
-- **E.Leclerc Search API** — Search E.Leclerc products by keyword, with pagination.
-- **E.Leclerc Suggest API** — Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN.
+- **E.Leclerc Product API** — Get an E.Leclerc product by EAN or URL: title, brand, image, rating, price and stock, online or for one store, to track prices and availability.
+- **E.Leclerc Search API** — Search E.Leclerc by keyword and get pages of 32 products as JSON, with variants, offers, sellers, stock and prices in euro cents.
+- **E.Leclerc Suggest API** — Get E.Leclerc product autocomplete suggestions for a keyword or an EAN: URL, title, author or brand and image, to build a typeahead or find products.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 100 | Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404. |
-| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 100 | Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint. |
-| [E.Leclerc Suggest API](#eleclerc-suggest-api) | `/v2/eleclerc/suggest` | 100 | Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. |
+| [E.Leclerc Product API](#eleclerc-product-api) | `/v2/eleclerc/product` | 100 | Get an E.Leclerc product by EAN or URL |
+| [E.Leclerc Search API](#eleclerc-search-api) | `/v2/eleclerc/search` | 100 | Search E.Leclerc by keyword and get pages of 32 products as JSON, with variants, offers, sellers, stock and prices in euro cents. |
+| [E.Leclerc Suggest API](#eleclerc-suggest-api) | `/v2/eleclerc/suggest` | 100 | Get E.Leclerc product autocomplete suggestions for a keyword or an EAN |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## E.Leclerc Product API
 
-Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404.
+Get an E.Leclerc product by EAN or URL: title, brand, image, rating, price and stock, online or for one store, to track prices and availability.
 
 `GET | POST https://api.piloterr.com/v2/eleclerc/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,8 +58,8 @@ Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | E.Leclerc product EAN or product page URL. |
-| `store_id` | string | — | E.Leclerc store sign code. This selects that store's drive and click-and-collect price and stock, not the shelf price. |
+| `query` | string | ✅ | EAN of the product, or its e.leclerc/fp/ page URL ending with the EAN. |
+| `store_id` | string | — | E.Leclerc store code. The price and stock are then those of that store for drive and click-and-collect, not the shelf price. Without it, the online catalog is read. |
 
 ### Python example
 
@@ -116,6 +116,11 @@ type ELeclercProduct = {
   };
   rating_count?: number;
   rating_average?: number;
+  environmental_cost?: {
+    label?: string;
+    impact_points?: number;
+    points_per_kg?: number;
+  };
 };
 
 const params = new URLSearchParams({
@@ -150,36 +155,41 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "ean": "5702016367676",
-  "brand": "Lego®",
-  "image": "https://media.e.leclerc/5702016367676_1",
+  "ean": "3564700201442",
+  "brand": "RUSTICA",
+  "image": "https://fgellaobb.filerobot.com/3564700201442",
   "offer": {
     "price": {
-      "price": 39.9,
+      "price": 1.08,
       "availability_status": "En stock",
       "offer_availability_status": "in-stock"
     },
     "elected_offer": {
-      "slug": "fp/lego-duplo-rescue-la-caserne-de-pompiers-10903-5702016367676?offerId=m-5702016367676-1017",
+      "slug": "fp/jus-de-citron-de-sicile-2-x-125-ml-rustica-3564700201442?offerId=s-3564700201442",
       "stock": 1,
-      "shop_id": "10171011",
-      "shop_name": "E.Leclerc MARENNES",
-      "offer_type": "leclerc_store",
-      "national_offer_id": "m-5702016367676-1017"
+      "shop_id": "Leclerc",
+      "shop_name": "E.Leclerc",
+      "offer_type": "leclerc_national",
+      "national_offer_id": "s-3564700201442"
     },
     "cnc_offers_count": 1
   },
-  "title": "Lego® Duplo® Rescue - La Caserne De Pompiers - 10903",
+  "title": "Jus de citron de Sicile - 2 x 125 ml - RUSTICA",
   "data_layer": {
-    "id": "5702016367676",
-    "ean": "5702016367676",
-    "name": "Lego® Duplo® Rescue - La Caserne De Pompiers - 10903",
-    "price": "39.90",
-    "vendor": "E.Leclerc MARENNES",
+    "id": "3564700201442",
+    "ean": "3564700201442",
+    "name": "Jus de citron de Sicile - 2 x 125 ml - RUSTICA",
+    "price": "1.08",
+    "vendor": "E.Leclerc",
     "in_stock": true
   },
-  "rating_count": 3,
-  "rating_average": 5
+  "rating_count": 38,
+  "rating_average": 3.0789,
+  "environmental_cost": {
+    "label": "120 points d'impact - 473 pts / kg",
+    "impact_points": 120,
+    "points_per_kg": 473
+  }
 }
 ```
 
@@ -187,27 +197,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `offer` | object |  |
+| `ean` | string | EAN of the product. |
+| `brand` | string | Brand of the product. |
+| `image` | string | URL of the main image. |
+| `offer` | object | cnc_offers_count, elected_offer (stock, offer_type, national_offer_id, slug, shop_name, shop_id) and price (price in euros, offer_availability_status, availabil |
 | `offer.price` | object |  |
 | `offer.elected_offer` | object |  |
 | `offer.cnc_offers_count` | integer |  |
-| `title` | string |  |
-| `data_layer` | object |  |
+| `title` | string | Product name. |
+| `data_layer` | object | Flat summary: id, ean, name, price as text, in_stock and vendor. |
 | `data_layer.id` | string |  |
 | `data_layer.ean` | string |  |
 | `data_layer.name` | string |  |
 | `data_layer.price` | string |  |
 | `data_layer.vendor` | string |  |
 | `data_layer.in_stock` | boolean |  |
-| `rating_count` | integer |  |
-| `rating_average` | integer |  |
+| `rating_count` | integer | Number of ratings. |
+| `rating_average` | number | Average customer rating out of 5. |
+| `environmental_cost` | object | French environmental cost: impact_points, points_per_kg and label. Online catalog only. |
+| `environmental_cost.label` | string |  |
+| `environmental_cost.impact_points` | integer |  |
+| `environmental_cost.points_per_kg` | integer |  |
 
 ## E.Leclerc Search API
 
-Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint.
+Search E.Leclerc by keyword and get pages of 32 products as JSON, with variants, offers, sellers, stock and prices in euro cents.
 
 `GET | POST https://api.piloterr.com/v2/eleclerc/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -215,9 +229,9 @@ Search E.Leclerc products by keyword, with pagination. store_id biases the list,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or phrase to query on E.Leclerc. |
-| `store_id` | string | — | E.Leclerc store sign code. It biases search toward that store. |
-| `page` | number | — | Page number for paginated results. |
+| `query` | string | ✅ | Search keyword or phrase, preferably in French. |
+| `store_id` | string | — | E.Leclerc store sign code, added to the search filter. The national sign codes `0100` and `0000` stay in the filter. |
+| `page` | number | — | Page of 32 results, from 1. `pagination.next` gives the following page number, or null. |
 
 ### Python example
 
@@ -255,16 +269,33 @@ type ELeclercSearch = {
       label?: string;
       logistic_class_code?: string;
     };
+    families?: {
+      code?: string;
+      label?: string;
+    }[];
     variants?: {
       id?: string;
       sku?: string;
       slug?: string;
       label?: string;
       offers?: Record<string, unknown>[];
+      attributes?: Record<string, unknown>[];
       offers_total?: number;
+      merchandising_data?: Record<string, unknown>;
+    }[];
+    creation_date?: string;
+    attribute_groups?: {
+      code?: string;
+      label?: string;
+      attributes?: Record<string, unknown>[];
     }[];
     cnc_offers_count?: number;
     last_update_date?: string;
+    publication_date?: string;
+    logistic_class_code?: string;
+    has_cn_coffers_in_any_store?: {
+      "3700187693909"?: boolean;
+    };
   }[];
   pagination?: {
     next?: number;
@@ -305,23 +336,63 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "total": 2265,
+  "total": 2485,
   "results": [
     {
-      "id": "3760256510568",
-      "sku": "3760256510568",
-      "slug": "mixeur-plongeant-presse-puree-mix-mash",
-      "label": "Mixeur plongeant presse purée Mix&Mash",
+      "id": "3700187693909",
+      "sku": "3700187693909",
+      "slug": "la-forteresse",
+      "label": "La Forteresse",
       "family": {
-        "code": "pied_mixeur",
-        "label": "Pied-mixeur",
+        "code": "musique",
+        "label": "Musique",
         "logistic_class_code": "TARIF2"
       },
+      "families": [
+        {}
+      ],
       "variants": [
         {}
       ],
-      "cnc_offers_count": 0,
-      "last_update_date": "2026-08-27T15:31:02.082376Z"
+      "creation_date": "2026-09-22T00:53:07.212399Z",
+      "attribute_groups": [
+        {}
+      ],
+      "cnc_offers_count": 252,
+      "last_update_date": "2026-12-21T04:56:15.398787Z",
+      "publication_date": "2026-12-21T04:56:15.398787Z",
+      "logistic_class_code": "TARIF2",
+      "has_cn_coffers_in_any_store": {
+        "3700187693909": true
+      }
+    },
+    {
+      "id": "0602458518856",
+      "sku": "0602458518856",
+      "slug": "saisons-edition-integrale",
+      "label": "Saisons - édition intégrale",
+      "family": {
+        "code": "musique",
+        "label": "Musique",
+        "logistic_class_code": "TARIF2"
+      },
+      "families": [
+        {}
+      ],
+      "variants": [
+        {}
+      ],
+      "creation_date": "2024-02-22T07:55:20.710203Z",
+      "attribute_groups": [
+        {}
+      ],
+      "cnc_offers_count": 24,
+      "last_update_date": "2026-09-07T14:25:42.275713Z",
+      "publication_date": "2026-09-07T14:25:42.275713Z",
+      "logistic_class_code": "TARIF2",
+      "has_cn_coffers_in_any_store": {
+        "0602458518856": true
+      }
     }
   ],
   "pagination": {
@@ -336,24 +407,30 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `total` | integer |  |
-| `results[]` | object[] |  |
+| `total` | integer | Number of matching products reported by E.Leclerc. |
+| `results[]` | object[] | Products with variants and offers. Offer prices are in euro cents. |
 | `results[].id` | string |  |
 | `results[].sku` | string |  |
 | `results[].slug` | string |  |
 | `results[].label` | string |  |
 | `results[].family` | object |  |
+| `results[].families[]` | object[] |  |
 | `results[].variants[]` | object[] |  |
+| `results[].creation_date` | string |  |
+| `results[].attribute_groups[]` | object[] |  |
 | `results[].cnc_offers_count` | integer |  |
 | `results[].last_update_date` | string |  |
-| `pagination` | object |  |
+| `results[].publication_date` | string |  |
+| `results[].logistic_class_code` | string |  |
+| `results[].has_cn_coffers_in_any_store` | object |  |
+| `pagination` | object | next, current and has_next_page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.has_next_page` | boolean |  |
 
 ## E.Leclerc Suggest API
 
-Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN.
+Get E.Leclerc product autocomplete suggestions for a keyword or an EAN: URL, title, author or brand and image, to build a typeahead or find products.
 
 `GET | POST https://api.piloterr.com/v2/eleclerc/suggest` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -361,7 +438,7 @@ Get instant product autocomplete suggestions from E.Leclerc for a given keyword 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search term or EAN to get product suggestions for. |
+| `query` | string | ✅ | Word, beginning of a word, or product EAN to get suggestions for. |
 
 ### Python example
 
@@ -374,7 +451,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/eleclerc/suggest",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "pomme",
+        "query": "nutella",
     },
     timeout=120,
 )
@@ -398,7 +475,7 @@ type ELeclercSuggest = {
 };
 
 const params = new URLSearchParams({
-  "query": "pomme",
+  "query": "nutella",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eleclerc/suggest?${params}`, {
@@ -419,7 +496,7 @@ POST https://api.piloterr.com/v2/eleclerc/suggest
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "pomme"}
+{"query": "nutella"}
 ```
 </details>
 
@@ -431,18 +508,18 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.e.leclerc/fp/la-pomme-et-d-autres-fruits-jeunesse-9782070616480",
-      "slug": "/fp/la-pomme-et-d-autres-fruits-jeunesse-9782070616480",
-      "title": "La pomme et d'autres fruits (Jeunesse)",
-      "subtitle": "Pierre-Marie Valat, Pascale de Bourgoing",
-      "image_url": "https://media.e.leclerc/LEN/fp/9782070616480_1?vh=e07014"
+      "url": "https://www.e.leclerc/fp/nutella-les-30-meilleures-recettes-cartonne-9782035869500",
+      "slug": "/fp/nutella-les-30-meilleures-recettes-cartonne-9782035869500",
+      "title": "Nutella : les 30 meilleures recettes (Cartonné)",
+      "subtitle": "Collectif",
+      "image_url": "https://fgellaobb.filerobot.com/LEN/fp/9782035869500_1?vh=e93dae"
     },
     {
-      "url": "https://www.e.leclerc/fp/la-pomme-relie-9782925347477",
-      "slug": "/fp/la-pomme-relie-9782925347477",
-      "title": "La pomme (Relié)",
-      "subtitle": "Anne Derenne",
-      "image_url": "https://media.e.leclerc/LEN/fp/9782925347477_1?vh=0796ab"
+      "url": "https://www.e.leclerc/fp/nutella-le-petit-livre-les-30-recettes-culte-relie-9782501073202",
+      "slug": "/fp/nutella-le-petit-livre-les-30-recettes-culte-relie-9782501073202",
+      "title": "Nutella - le petit livre : les 30 recettes culte (Relié)",
+      "subtitle": "Sandra Mahut",
+      "image_url": "https://media.e.leclerc/LEN/fp/9782501073202_1?vh=b660b2"
     }
   ]
 }
@@ -452,7 +529,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Suggested products, each with url, slug, title, subtitle (author or brand) and image_url. |
 | `results[].url` | string |  |
 | `results[].slug` | string |  |
 | `results[].title` | string |  |
@@ -486,7 +563,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — E.Leclerc plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — E.Leclerc plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -502,7 +579,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/eleclerc/product` **100**, `/v2/eleclerc/search` **100**, `/v2/eleclerc/suggest` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/eleclerc/product` **100**, `/v2/eleclerc/search` **100**, `/v2/eleclerc/suggest` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper) for plans.
 
 ### What data does the E.Leclerc API return?
 
@@ -545,20 +622,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eleclerc-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eleclerc-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eleclerc-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>E.Leclerc is a trademark of its respective owner. This repository is not affiliated with or endorsed by E.Leclerc. Examples are released under the MIT license.</sub>

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node suggest.mjs
 
 const params = new URLSearchParams({
-  "query": "pomme",
+  "query": "nutella",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eleclerc/suggest?${params}`, {

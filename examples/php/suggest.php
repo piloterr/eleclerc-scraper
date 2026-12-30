@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php suggest.php
 
 $params = http_build_query([
-    'query' => 'pomme',
+    'query' => 'nutella',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/eleclerc/suggest?' . $params);
